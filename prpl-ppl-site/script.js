@@ -27,7 +27,9 @@
   const stage = section.querySelector('.scroll-video__stage');
   const video = stage.querySelector('video');
   const hint = document.getElementById('scroll-hint');
-  const cta = document.getElementById('home-cta');
+  const chaps = [...document.querySelectorAll('.chap')];
+  const cCount = document.getElementById('c-count'), cBar = document.getElementById('c-bar');
+  const SLOTS = 7;
   const loader = document.getElementById('loader');
   const bar = document.getElementById('loader-bar');
   const status = document.getElementById('loader-status');
@@ -69,7 +71,10 @@
     if (hint && window.scrollY > 40) hint.classList.add('is-hidden');
     const p = scrollProgress();
     stage.style.setProperty('--p', p);
-    if (cta) cta.classList.toggle('on', p > 0.93);
+    const slot = Math.min(SLOTS, Math.floor(p * SLOTS) + 1);
+    chaps.forEach((c) => c.classList.toggle('on', +c.dataset.slot === slot));
+    if (cCount) cCount.textContent = '0' + slot + ' / 0' + SLOTS;
+    if (cBar) cBar.style.width = (((p * SLOTS) % 1) * 100 || (p >= 1 ? 100 : 0)) + '%';
 
     if (current !== target || requested !== current || video.seeking) {
       schedule();
@@ -176,6 +181,15 @@
   const events = ['touchend', 'pointerdown', 'keydown'];
   const primeOnGesture = () => { prime(); events.forEach((t) => window.removeEventListener(t, primeOnGesture)); };
   events.forEach((t) => window.addEventListener(t, primeOnGesture, { passive: true }));
+
+  function goTo(i) {
+    const d = section.offsetHeight - stage.offsetHeight;
+    window.scrollTo({ top: section.offsetTop + (Math.max(0, Math.min(SLOTS - 1, i)) / SLOTS) * d + 2, behavior: 'smooth' });
+  }
+  const cur = () => Math.min(SLOTS - 1, Math.floor(scrollProgress() * SLOTS));
+  const pv = document.getElementById('c-prev'), nx = document.getElementById('c-next');
+  if (pv) pv.onclick = () => goTo(cur() - 1);
+  if (nx) nx.onclick = () => goTo(cur() + 1);
 
   loadIntoMemory();
 })();
