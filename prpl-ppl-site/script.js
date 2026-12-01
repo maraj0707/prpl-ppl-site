@@ -30,9 +30,8 @@
   const chaps = [...document.querySelectorAll('.chap')];
   const cCount = document.getElementById('c-count'), cBar = document.getElementById('c-bar');
   const SLOTS = 7;
-  const loader = document.getElementById('loader');
+  const vload = document.getElementById('vload');
   const bar = document.getElementById('loader-bar');
-  const status = document.getElementById('loader-status');
   const SOURCE = window.RVR_SRC || video.getAttribute('data-src');
 
   /* ---------- State ---------- */
@@ -51,8 +50,19 @@
   /* ---------- Animation loop ---------- */
   function schedule() { if (!rafId) rafId = requestAnimationFrame(tick); }
 
+  function ui() {
+    if (hint && window.scrollY > 40) hint.classList.add('is-hidden');
+    const p = scrollProgress();
+    stage.style.setProperty('--p', p);
+    const slot = Math.min(SLOTS, Math.floor(p * SLOTS) + 1);
+    chaps.forEach((c) => c.classList.toggle('on', +c.dataset.slot === slot));
+    if (cCount) cCount.textContent = '0' + slot + ' / 0' + SLOTS;
+    if (cBar) cBar.style.width = (((p * SLOTS) % 1) * 100 || (p >= 1 ? 100 : 0)) + '%';
+  }
+
   function tick(ts) {
     rafId = 0;
+    ui();
     if (!ready || !duration) return;
 
     const dt = lastTs ? Math.min(0.1, (ts - lastTs) / 1000) : 1 / 60;
@@ -68,13 +78,6 @@
       video.currentTime = current;
     }
 
-    if (hint && window.scrollY > 40) hint.classList.add('is-hidden');
-    const p = scrollProgress();
-    stage.style.setProperty('--p', p);
-    const slot = Math.min(SLOTS, Math.floor(p * SLOTS) + 1);
-    chaps.forEach((c) => c.classList.toggle('on', +c.dataset.slot === slot));
-    if (cCount) cCount.textContent = '0' + slot + ' / 0' + SLOTS;
-    if (cBar) cBar.style.width = (((p * SLOTS) % 1) * 100 || (p >= 1 ? 100 : 0)) + '%';
 
     if (current !== target || requested !== current || video.seeking) {
       schedule();
@@ -108,9 +111,7 @@
     prime().then(() => {
       video.currentTime = current;
       const done = () => {
-        loader.classList.add('is-done');
-        document.body.classList.remove('is-loading');
-        setTimeout(() => { loader.hidden = true; }, 1000);
+        if (vload) vload.classList.add('is-done');
         schedule();
       };
       if (video.readyState >= 2 && !video.seeking) done();
@@ -121,7 +122,6 @@
   function setProgress(p) {
     const pct = Math.round(p * 100);
     bar.style.width = pct + '%';
-    status.textContent = 'Loading ' + pct + '%';
   }
 
   // Download the whole file with a progress bar, then play it from memory.
@@ -165,7 +165,6 @@
   }
 
   function streamFallback() {
-    status.textContent = 'Loading';
     video.addEventListener('loadeddata', reveal, { once: true });
     video.preload = 'auto';
     video.src = SOURCE;
@@ -191,5 +190,6 @@
   if (pv) pv.onclick = () => goTo(cur() - 1);
   if (nx) nx.onclick = () => goTo(cur() + 1);
 
+  ui();
   loadIntoMemory();
 })();
