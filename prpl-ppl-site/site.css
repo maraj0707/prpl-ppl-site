@@ -87,7 +87,7 @@ html{scroll-padding-top:76px}
 @media(min-width:900px){.bar{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-color:transparent;transition:background .3s,border-color .3s}
 .bar.scrolled{background:rgba(5,4,12,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-color:rgba(138,77,255,.5)}
 .bar .links{display:flex;gap:24px;margin-right:14px;font:13px var(--d);letter-spacing:.12em;text-transform:uppercase}.bar .links a,.bar .wl-link{text-decoration:none;color:#ecebf2d9}.bar .links a:hover,.bar .links a[aria-current]{color:var(--lav)}
-.bar .wl-link{display:inline;font:13px var(--d);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--lav);padding:10px 16px;margin-right:8px}.menubtn{display:none}
+.bar .wl-link{display:inline;font:13px var(--d);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--lav);padding:10px 16px;margin-right:8px}.bar .menubtn{display:none}
 .k,.sm,.btn,.lnk,label,summary,.meta,.chap-ui,.scroll-hint,.chap .st,.filters button,.sz button,.menu-f{font-size:13px}}
 /* ---- misc fixes ---- */
 .strip{max-width:none}

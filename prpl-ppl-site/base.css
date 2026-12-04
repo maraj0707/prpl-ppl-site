@@ -45,7 +45,7 @@ body.is-loading { overflow: hidden; }
 /* ---------- Scroll-controlled video ---------- */
 .scroll-video {
   /* Scrolling needed to go from first to last frame. Bigger = slower, smoother. */
-  --scroll-length: 1000vh;
+  --scroll-length: 1250vh;
   position: relative;
   height: var(--scroll-length);
 }
