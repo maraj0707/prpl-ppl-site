@@ -22,10 +22,10 @@ module.exports = async (req, res) => {
     const c = await call(`/audiences/${RESEND_AUDIENCE_ID}/contacts`, { email, first_name: first, unsubscribed: false });
     if (!c.ok) return res.status(502).json({ error: 'save' });
     await call('/emails', {
-      from: FROM_EMAIL, to: [email], subject: "You're on the PRPL PPL waitlist",
-      html: `<div style="font-family:Arial,sans-serif;background:#05040c;color:#ecebf2;padding:32px"><p style="letter-spacing:.2em">✦ PRPL PPL</p><h2>The Signal received you.</h2><p>You're on the waitlist. You will get 24-hour early access to Archive 001: The Outlier, before it opens to everyone.</p><p style="color:#9a9aa6">If this wasn't you, ignore this email.</p></div>`,
+      from: FROM_EMAIL, to: [email], subject: "Registry Access requested: PRPL PPL",
+      html: `<div style="font-family:Arial,sans-serif;background:#05040c;color:#ecebf2;padding:32px"><p style="letter-spacing:.2em">✦ PRPL PPL</p><h2>The Signal received you.</h2><p>You have requested Registry Access. You will receive 24-hour priority access to Archive 001: The Outlier, before it opens to everyone.</p><p style="color:#9a9aa6">If this wasn't you, ignore this email.</p></div>`,
     });
-    if (OWNER_EMAIL) await call('/emails', { from: FROM_EMAIL, to: [OWNER_EMAIL], subject: 'New waitlist signup', text: `${email} (${b.source || ''})` });
+    if (OWNER_EMAIL) await call('/emails', { from: FROM_EMAIL, to: [OWNER_EMAIL], subject: 'New Registry Access request', text: `${email} (${b.source || ''})` });
     res.json({ ok: true });
   } catch (e) { res.status(500).json({ error: 'server' }); }
 };

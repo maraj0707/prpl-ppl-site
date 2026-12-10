@@ -10,7 +10,7 @@ const r=await fetch(CFG.WAITLIST,{method:'POST',headers:{'Content-Type':'applica
 const track=n=>{try{window.fbq&&fbq('track','Lead');window.gtag&&gtag('event',n)}catch(e){}};
 $$('form[data-waitlist]').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const em=f.email,m=$('.wl-m',f),b=$('button',f);
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)){m.className='wl-m bad';m.textContent='Please enter a valid email address.';em.focus();return}
-b.disabled=true;try{await send({email:em.value,list:'archive-001',source:location.pathname});track('waitlist_signup');f.classList.add('done');m.className='wl-m ok';m.textContent="You're on the list. Check your inbox to confirm. 24-hour early access to Archive 001 is yours.";em.value=''}catch(x){m.className='wl-m bad';m.textContent='Signal lost. Please try again.';b.disabled=false}});
+b.disabled=true;try{await send({email:em.value,list:'archive-001',source:location.pathname});track('waitlist_signup');f.classList.add('done');m.className='wl-m ok';m.textContent="You're in the registry. Check your inbox to confirm. Your 24-hour priority access to Archive 001 is reserved.";em.value=''}catch(x){m.className='wl-m bad';m.textContent='Signal lost. Please try again.';b.disabled=false}});
 const bar=$('#bar'),mb=$('#menubtn'),mn=$('#menu');const sc=()=>bar&&bar.classList.toggle('scrolled',scrollY>20);sc();addEventListener('scroll',sc,{passive:true});
 const tog=v=>{mn.hidden=!v;mb.setAttribute('aria-expanded',v);mb.setAttribute('aria-label',v?'Close menu':'Open menu');document.documentElement.style.overflow=v?'hidden':''};
 if(mb&&mn){mb.onclick=()=>tog(mn.hidden);mn.onclick=e=>{if(e.target.closest('a'))tog(false)};addEventListener('keydown',e=>{if(e.key==='Escape'&&!mn.hidden)tog(false)})}
