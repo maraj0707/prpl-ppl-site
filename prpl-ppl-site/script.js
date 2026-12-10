@@ -190,6 +190,10 @@
   if (pv) pv.onclick = () => goTo(cur() - 1);
   if (nx) nx.onclick = () => goTo(cur() + 1);
 
+  // Registry Access blocks: open on tall screens, collapsed on short ones (decided once, so the keyboard or address bar never closes it).
+  const fitRA = () => document.querySelectorAll('.chap details.ra').forEach((d) => { d.open = window.innerHeight >= 760; });
+  fitRA();
+  window.addEventListener('orientationchange', () => setTimeout(fitRA, 300));
   ui();
   loadIntoMemory();
 })();

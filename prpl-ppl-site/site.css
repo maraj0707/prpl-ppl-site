@@ -205,3 +205,12 @@ body[data-sales=off] .sales-on,body[data-sales=off] .cartbtn,body[data-sales=on]
 @media(max-width:700px){.scroll-hint{display:none}}
 .chap::before{inset:-90px -26px -26px -26px;background:linear-gradient(180deg,rgba(5,4,12,0) 0%,rgba(5,4,12,.62) 26%,rgba(5,4,12,.74) 100%)}
 .chap[data-slot="6"]::before{background:linear-gradient(180deg,rgba(5,4,12,0) 0%,rgba(5,4,12,.8) 26%,rgba(5,4,12,.88) 100%)}
+
+/* ---- Registry Access inside chapters: collapsible on short screens; no visible inner scrollbar ---- */
+.chap details.ra{margin-top:12px;padding-top:0;border-top:1px solid var(--ln)}
+.chap details.ra>summary{display:flex;justify-content:space-between;align-items:center;min-height:48px;font:12px var(--d);letter-spacing:.16em;text-transform:uppercase;color:var(--lav);cursor:pointer;list-style:none;padding:0}
+.chap details.ra>summary::-webkit-details-marker{display:none}
+.chap details.ra>summary::after{content:'+';float:none;font:400 20px var(--b);letter-spacing:0}
+.chap details.ra[open]>summary::after{content:'\2212'}
+.chap .ra .wl-h{display:none}
+.chap{scrollbar-width:none;-ms-overflow-style:none}.chap::-webkit-scrollbar{display:none}
